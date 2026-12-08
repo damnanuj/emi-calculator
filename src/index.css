@@ -1,7 +1,11 @@
 @import 'tailwindcss';
 
+@theme {
+  --font-sans: 'Mulish', ui-sans-serif, system-ui, sans-serif;
+}
+
 @layer base {
   body {
-    @apply min-h-svh bg-slate-50 font-sans text-slate-800 antialiased;
+    @apply min-h-svh bg-[#eceef6] font-sans text-slate-800 antialiased;
   }
 }
