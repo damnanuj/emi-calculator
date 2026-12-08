@@ -1,4 +1,5 @@
 import { useEmiCalculator } from '../hooks/useEmiCalculator'
+import type { TenureUnit } from '../types/emi'
 import InputField from './InputField'
 import LoanSummary from './LoanSummary'
 
@@ -30,7 +31,7 @@ function EmiCalculator() {
               <select
                 aria-label="Tenure unit"
                 value={values.tenureUnit}
-                onChange={(event) => changeTenureUnit(event.target.value)}
+                onChange={(event) => changeTenureUnit(event.target.value as TenureUnit)}
                 className="cursor-pointer bg-transparent text-sm font-medium outline-none"
               >
                 <option value="years">Years</option>

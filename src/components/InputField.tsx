@@ -1,4 +1,6 @@
-function InputField({ label, name, value, onChange, unit, error }) {
+import type { InputFieldProps } from '../types/components'
+
+function InputField({ label, name, value, onChange, unit, error }: InputFieldProps) {
   const errorId = `${name}-error`
 
   return (

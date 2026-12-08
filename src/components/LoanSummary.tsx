@@ -1,3 +1,4 @@
+import type { LoanSummaryProps } from '../types/components'
 import { formatCurrency } from '../utils/emi'
 
 const COLORS = {
@@ -5,7 +6,7 @@ const COLORS = {
   interest: '#f0568c',
 }
 
-function LoanSummary({ result }) {
+function LoanSummary({ result }: LoanSummaryProps) {
   if (!result) {
     return (
       <section aria-live="polite" className="rounded-3xl bg-white p-5 shadow-sm sm:p-7">

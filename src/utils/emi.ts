@@ -1,10 +1,21 @@
-export const LIMITS = {
+import type {
+  EmiInput,
+  EmiResult,
+  LoanErrors,
+  LoanField,
+  LoanFormValues,
+  LoanLimits,
+  NumberRule,
+  TenureUnit,
+} from '../types/emi'
+
+export const LIMITS: LoanLimits = {
   amount: { min: 1000, max: 100000000 },
   rate: { min: 0, max: 50 },
   tenure: { min: 1, max: { years: 30, months: 360 } },
 }
 
-export function formatCurrency(value, decimals = 2) {
+export function formatCurrency(value: number, decimals = 2): string {
   return new Intl.NumberFormat('en-IN', {
     style: 'currency',
     currency: 'INR',
@@ -13,11 +24,11 @@ export function formatCurrency(value, decimals = 2) {
   }).format(value)
 }
 
-function roundToPaise(value) {
+function roundToPaise(value: number): number {
   return Math.round(value * 100) / 100
 }
 
-export function calculateEmi({ principal, annualRate, months }) {
+export function calculateEmi({ principal, annualRate, months }: EmiInput): EmiResult {
   const monthlyRate = annualRate / 12 / 100
 
   const emi =
@@ -40,19 +51,22 @@ export function calculateEmi({ principal, annualRate, months }) {
   }
 }
 
-export function toMonths(tenure, unit) {
+export function toMonths(tenure: string, unit: TenureUnit): number {
   const value = Number(tenure)
   return unit === 'years' ? value * 12 : value
 }
 
-export function convertTenure(tenure, fromUnit, toUnit) {
+export function convertTenure(tenure: string, fromUnit: TenureUnit, toUnit: TenureUnit): string {
   const value = Number(tenure)
   if (fromUnit === toUnit || tenure.trim() === '' || !Number.isFinite(value)) return tenure
 
   return toUnit === 'months' ? String(value * 12) : String(Math.max(1, Math.round(value / 12)))
 }
 
-function checkNumber(text, { name, label, min, max, format, whole = false }) {
+function checkNumber(
+  text: string,
+  { name, label, min, max, format, whole = false }: NumberRule,
+): string | null {
   if (text.trim() === '') return `Enter the ${name}`
 
   const value = Number(text)
@@ -63,10 +77,10 @@ function checkNumber(text, { name, label, min, max, format, whole = false }) {
   return null
 }
 
-export function validateLoan({ amount, rate, tenure, tenureUnit }) {
-  const unitName = (count) => (count === 1 ? tenureUnit.slice(0, -1) : tenureUnit)
+export function validateLoan({ amount, rate, tenure, tenureUnit }: LoanFormValues): LoanErrors {
+  const unitName = (count: number) => (count === 1 ? tenureUnit.slice(0, -1) : tenureUnit)
 
-  const errors = {
+  const errors: Record<LoanField, string | null> = {
     amount: checkNumber(amount, {
       name: 'loan amount',
       label: 'Amount',
@@ -89,5 +103,6 @@ export function validateLoan({ amount, rate, tenure, tenureUnit }) {
     }),
   }
 
-  return Object.fromEntries(Object.entries(errors).filter(([, message]) => message))
+  // Keep only the fields that have a message.
+  return Object.fromEntries(Object.entries(errors).filter(([, message]) => message)) as LoanErrors
 }

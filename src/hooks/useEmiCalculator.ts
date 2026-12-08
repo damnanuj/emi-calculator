@@ -1,15 +1,16 @@
 import { useState } from 'react'
+import type { LoanField, LoanFormValues, TenureUnit, UseEmiCalculatorResult } from '../types/emi'
 import { LIMITS, calculateEmi, convertTenure, toMonths, validateLoan } from '../utils/emi'
 
-const INITIAL_VALUES = {
+const INITIAL_VALUES: LoanFormValues = {
   amount: '500000',
   rate: '10.5',
   tenure: '5',
   tenureUnit: 'years',
 }
 
-export function useEmiCalculator() {
-  const [values, setValues] = useState(INITIAL_VALUES)
+export function useEmiCalculator(): UseEmiCalculatorResult {
+  const [values, setValues] = useState<LoanFormValues>(INITIAL_VALUES)
 
   const errors = validateLoan(values)
   const isValid = Object.keys(errors).length === 0
@@ -22,11 +23,11 @@ export function useEmiCalculator() {
       })
     : null
 
-  function updateField(field, value) {
+  function updateField(field: LoanField, value: string) {
     setValues((previous) => ({ ...previous, [field]: value }))
   }
 
-  function changeTenureUnit(unit) {
+  function changeTenureUnit(unit: TenureUnit) {
     setValues((previous) => ({
       ...previous,
       tenureUnit: unit,
